@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Eltamamy</title>
+<meta name="description" content="Mohamed Eltamamy: software and AI engineer. Final-year BSc Computer Science with Artificial Intelligence at the University of Leeds.">
+<meta name="author" content="Mohamed Eltamamy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--ink:light-dark(#14161a,#e7e9ec);--mute:light-dark(#5d636c,#9aa1ab);--faint:light-dark(#8a9099,#6b727c);--rule:light-dark(#e6e8eb,#23272d);--card:light-dark(#fafbfc,#14171b);--blue:light-dark(#2450b2,#7ea6f2);--blue2:light-dark(#c9d6f2,#2b3b5e);--ok:light-dark(#1f8a4c,#4cc584)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--blue);color:var(--blue)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+p{margin:0 0 12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;min-height:56px}
+.top b{font-weight:600;margin-right:auto}
+.top a{position:relative;text-decoration:none;color:var(--mute);font-size:15px;padding:16px 0;transition:color .15s}
+.top a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.top a:hover{color:var(--ink)}
+.top a:hover::after{transform:scaleX(.5)}
+.top a.active{color:var(--ink);font-weight:500}
+.top a.active::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.top a,.top a::after{transition:none}}
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-size:22px;margin-bottom:22px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}
+.id{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.id img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:1px solid var(--rule)}
+.id h1{font-size:clamp(30px,4vw,38px)}
+.id p{margin:2px 0 0;color:var(--mute)}
+.about p.body{max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:15px}
+.panel{border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.panel h3{font-size:14px;font-weight:600;color:var(--mute);padding:14px 18px;border-bottom:1px solid var(--rule)}
+.kv{margin:0;padding:6px 18px 10px}
+.kv div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.kv div:last-child{border-bottom:0}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.dash{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.panel .in{padding:16px 18px 18px}
+.tl{position:relative}
+.axis{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;font-size:13px;color:var(--faint)}
+.axis .scale{position:relative;height:20px}
+.axis .scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.row .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:22px}
+.bar{position:absolute;top:2px;height:18px;border-radius:3px;background:var(--blue)}
+.bar.study{background:var(--blue2)}
+.bar.live{background:linear-gradient(90deg,var(--blue) 85%,color-mix(in srgb,var(--blue) 30%,transparent))}
+.when{position:absolute;top:2px;line-height:18px;font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.when.inbar{font-size:12.5px;color:var(--ink)}
+.when.inbar.live{color:#fff}
+.grid-lines{position:absolute;inset:0 0 0 164px;pointer-events:none}
+.grid-lines i{position:absolute;top:22px;bottom:0;width:1px;background:var(--rule)}
+.grid-lines i.now{background:var(--ok);width:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:6px;background:var(--blue)}
+.legend i.s{background:var(--blue2)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--mute);font-size:13.5px}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-weight:500}
+.now-list{list-style:none;margin:0;padding:0}
+.now-list li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.now-list li:last-child{border-bottom:0}
+.now-list b{font-weight:600;display:block}
+.now-list span{color:var(--mute);font-size:14.5px}
+.work{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.item{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 32px;padding:28px 0;border-top:1px solid var(--rule)}
+.item:first-child{border-top:0;padding-top:0}
+.item .date{color:var(--mute);font-size:14.5px;font-variant-numeric:tabular-nums}
+.item h3{font-size:18px}
+.item .sub{color:var(--mute);margin:2px 0 12px;font-size:15px}
+ul.pts{margin:0;padding-left:18px}
+ul.pts li{margin-bottom:6px}
+.stack{margin-top:12px;font-size:14px;color:var(--mute)}
+.stages{margin-top:16px;border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:6px 16px}
+.stages table td:first-child{color:var(--mute);font-weight:500;width:2em}
+.note{font-size:13.5px;color:var(--mute);margin-top:8px}
+footer{padding:40px 0 56px;border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:baseline}
+footer p{margin:0;color:var(--mute);font-size:14.5px}
+@media(max-width:860px){.about .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){section{padding:40px 0}.item{grid-template-columns:minmax(0,1fr)}.top a.opt{display:none}.axis,.row{grid-template-columns:minmax(0,1fr);gap:2px}.axis .lab-sp{display:none}.grid-lines{left:0}.row .lab{white-space:normal}.when{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<b>Mohamed Eltamamy</b>
+<a href="#about" class="opt">About</a>
+<a href="#dashboard" class="opt">Overview</a>
+<a href="#work">Work</a>
+<a href="#education" class="opt">Education</a>
+<a href="#contact">Contact</a>
+</div></header>
+
+<section class="about" id="about"><div class="wrap">
+<div>
+<div class="id">
+<img src="mohamed.jpg" alt="Mohamed Eltamamy" width="480" height="480">
+<div><h1>Mohamed Eltamamy</h1><p>Software and AI engineer · Leeds, UK and Abu Dhabi, UAE</p></div>
+</div>
+<p class="body">I'm a final-year Computer Science with Artificial Intelligence student at the University of Leeds. Most of my work sits where software engineering meets applied AI: retrieval pipelines, LLM evaluation, and the APIs and interfaces that make them usable by people who aren't engineers.</p>
+<p class="body">At Alpha Data I noticed tender reviews were slow and manual, proposed an AI platform to speed up the first pass, and led it from a Streamlit prototype to a tested FastAPI and React application. Outside internships I'm building UniFyd AI, a career platform for students and graduates in the Middle East.</p>
+<p class="body">I care about systems that hold up after the demo: clear data models, tests, and AI output a person can check before acting on it.</p>
+<div class="links">
+<a href="mailto:Mohamedweltamamy@gmail.com">Mohamedweltamamy@gmail.com</a>
+<a href="https://www.linkedin.com/in/mohamed-eltamamy" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div>
+<aside class="panel" aria-label="Current status">
+<h3>Status</h3>
+<dl class="kv">
+<div><dt>Availability</dt><dd><span class="dot" aria-hidden="true"></span>Open to graduate roles from Sept 2027</dd></div>
+<div><dt>Roles</dt><dd>Software Engineer, AI/ML Engineer</dd></div>
+<div><dt>Locations</dt><dd>London, Manchester, Abu Dhabi, Dubai</dd></div>
+<div><dt>Studying</dt><dd>BSc Computer Science with AI, Leeds, graduating Jun 2027</dd></div>
+<div><dt>Building</dt><dd>UniFyd AI (MVP in development)</dd></div>
+<div><dt>Work rights</dt><dd>UAE Golden Visa; UK Graduate visa eligible on graduation</dd></div>
+</dl>
+</aside>
+</div></section>
+
+<section id="dashboard"><div class="wrap">
+<h2>Overview</h2>
+<div class="dash">
+<div class="panel">
+<h3>Timeline</h3>
+<div class="in">
+<div class="tl" id="tl"></div>
+<div class="legend"><span><i class="s"></i>Study</span><span><i></i>Internships and projects</span><span><i style="background:var(--ok);width:2px;height:12px;vertical-align:-1px"></i>Today</span></div>
+</div>
+</div>
+<div class="panel">
+<h3>Where each skill was used</h3>
+<div class="in scroll">
+<table>
+<thead><tr><th>Skill</th><th>Used in</th></tr></thead>
+<tbody>
+<tr><td>Python</td><td>Alpha Data tender platform: RAG pipeline, FastAPI backend, tests</td></tr>
+<tr><td>RAG and vector search</td><td>Alpha Data (SentenceTransformers, FAISS); fine-tuning vs RAG evaluation at GBM</td></tr>
+<tr><td>LLM integration</td><td>Alpha Data grading schema; UniFyd structured outputs; GBM Career Avatar</td></tr>
+<tr><td>TypeScript and React</td><td>UniFyd (Next.js); Alpha Data frontend; GBM Career Avatar</td></tr>
+<tr><td>Node.js and Express</td><td>GBM Career Avatar REST API</td></tr>
+<tr><td>Kotlin and PostgreSQL</td><td>AeroVantage (Ktor, server-rendered)</td></tr>
+<tr><td>Firebase</td><td>UniFyd: Auth, Firestore data model, Storage</td></tr>
+<tr><td>System design</td><td>Beach Operations Platform: lifecycle, concurrency, idempotency</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="work"><div class="wrap">
+<h2>Experience and projects</h2>
+<div class="work">
+<article class="item">
+<div class="date">Mar 2026 – Apr 2026</div>
+<div>
+<h3>AI &amp; Data Intern, Alpha Data</h3>
+<p class="sub">AI &amp; Data Team · Abu Dhabi</p>
+<ul class="pts">
+<li>Identified a manual tender-review bottleneck, proposed an AI platform to automate first-pass RFP analysis, and led its development.</li>
+<li>Engineered a Python RAG pipeline (SentenceTransformers embeddings, FAISS vector search) that extracts requirements and evaluation criteria from PDF and DOCX tenders.</li>
+<li>Automated compliance checks rating each requirement fulfilled, partial or missing, using a structured grading schema (gap, severity, recommendation) so results are consistent and auditable.</li>
+<li>Built a retrieval-grounded document Q&amp;A chatbot and executive reports, with human review before bid/no-bid decisions.</li>
+<li>Re-architected the Streamlit prototype into a FastAPI and React application with 28 REST endpoints and 277 passing backend tests.</li>
+</ul>
+<div class="stages scroll">
+<table>
+<tbody>
+<tr><td>1</td><td>Ingest long tender and proposal documents (PDF, DOCX)</td></tr>
+<tr><td>2</td><td>Extract requirements, specifications and evaluation criteria</td></tr>
+<tr><td>3</td><td>Retrieve supporting passages with embeddings and FAISS</td></tr>
+<tr><td>4</td><td>Grade each requirement with an LLM against a fixed schema</td></tr>
+<tr><td>5</td><td>Report risk and readiness; answer questions over the documents</td></tr>
+<tr><td>6</td><td>Reviewer checks the evidence before a decision</td></tr>
+</tbody>
+</table>
+</div>
+<p class="stack">Python · OpenAI API · FAISS · SentenceTransformers · FastAPI · React · Vite · Tailwind CSS · Streamlit</p>
+</div>
+</article>
+<article class="item">
+<div class="date">Jun 2025 – Present</div>
+<div>
+<h3>UniFyd AI, founder and developer</h3>
+<p class="sub">Career and recruitment platform · MVP in development</p>
+<ul class="pts">
+<li>Architected a full-stack platform with 10+ functional areas (CV builder, AI review, job discovery, application tracking, employer portal) and role-based candidate and employer workflows.</li>
+<li>Integrated GPT-4o-mini structured outputs into four workflows: CV scoring, rewriting, job-specific tailoring and job matching, with prompts constrained against fabricating candidate details.</li>
+<li>Designed a CV evaluator scoring 1–100 across five weighted criteria: ATS compatibility 25%, impact 25%, relevance 20%, structure 15%, professionalism 15%.</li>
+<li>Built PDF/DOCX extraction (pdf-parse, Mammoth), three ATS-friendly templates with live preview, and a Firestore data model for users, CVs, reviews and applications.</li>
+</ul>
+<p class="stack">Next.js · TypeScript · React · Tailwind CSS · Firebase · OpenAI API · Vercel</p>
+</div>
+</article>
+<article class="item">
+<div class="date">Dec 2025 – Feb 2026</div>
+<div>
+<h3>AeroVantage, University of Leeds</h3>
+<p class="sub">Airline booking and loyalty system · team project</p>
+<ul class="pts">
+<li>Developed a server-rendered booking platform with a multi-stage flow: flight selection, passengers, seats and payment.</li>
+<li>Implemented flight search across three cabin classes with four filters, four sort orders and fuzzy airport autocomplete.</li>
+<li>Built a loyalty module for points accrual, history and redemption, applying redeemed extras to existing bookings.</li>
+<li>Resolved WCAG accessibility issues (semantic HTML, ARIA, keyboard navigation, contrast) across booking and payment flows.</li>
+</ul>
+<p class="stack">Kotlin · Ktor · PostgreSQL · Pebble · HTMX · JavaScript · Fuse.js · Git</p>
+</div>
+</article>
+<article class="item">
+<div class="date">Dec 2025 – Jan 2026</div>
+<div>
+<h3>AI &amp; Generative Systems Intern, Gulf Business Machines</h3>
+<p class="sub">Generative AI · Abu Dhabi</p>
+<ul class="pts">
+<li>Evaluated fine-tuning versus RAG for enterprise generative AI use cases, comparing cost, latency and reliability.</li>
+<li>Designed and tested prompting and hallucination-mitigation strategies to improve LLM response consistency.</li>
+<li>Developed a full-stack LLM Career Avatar grounded in a structured JSON knowledge base, with a 12-message conversation context.</li>
+</ul>
+<p class="stack">Next.js · TypeScript · Node.js · Express · OpenAI API</p>
+</div>
+</article>
+<article class="item">
+<div class="date">2026</div>
+<div>
+<h3>Beach Operations Platform</h3>
+<p class="sub">System design · specification complete, implementation pending</p>
+<ul class="pts">
+<li>Specified a reservation and allocation system for 4 user roles and 16 screens, built on a 4-state lifecycle with 13 governed transitions, each validated on the server.</li>
+<li>Modelled six classes of race condition with idempotency, atomic-failure and stale-state reconciliation rules, traced to 51 priority edge cases and about 136 acceptance criteria.</li>
+</ul>
+<p class="stack">Domain modelling · concurrency control · API and authorisation design</p>
+</div>
+</article>
+</div>
+</div></section>
+
+<section id="education"><div class="wrap">
+<h2>Education and leadership</h2>
+<div class="work">
+<article class="item">
+<div class="date">Oct 2024 – Jun 2027</div>
+<div>
+<h3>University of Leeds</h3>
+<p class="sub">BSc Computer Science with Artificial Intelligence · predicted 2:1</p>
+<p>Algorithms and Data Structures, Software Engineering, Databases, Operating Systems and Networks, Parallel Programming, Computer Systems and Architecture, Web Development, Security and Cryptography.</p>
+</div>
+</article>
+<article class="item">
+<div class="date">Sep 2021 – May 2023</div>
+<div>
+<h3>Bateen World Academy, Abu Dhabi</h3>
+<p class="sub">International Baccalaureate Diploma · 38/45</p>
+<p>Higher Level Mathematics: Analysis and Approaches, and Business; Standard Level Physics and Chemistry.</p>
+</div>
+</article>
+<article class="item">
+<div class="date">School</div>
+<div>
+<h3>Leadership</h3>
+<p class="sub">Model United Nations and Bateen World Academy</p>
+<ul class="pts">
+<li>President of the International Court of Justice committee, Model United Nations: led about 50 delegates over two years.</li>
+<li>Head Boy: represented more than 100 students and worked with senior leadership on school-wide initiatives.</li>
+</ul>
+</div>
+</article>
+</div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+<div>
+<h2 style="margin-bottom:8px">Contact</h2>
+<p>Email <a href="mailto:Mohamedweltamamy@gmail.com">Mohamedweltamamy@gmail.com</a> · <a href="https://www.linkedin.com/in/mohamed-eltamamy" target="_blank" rel="noopener">LinkedIn</a> · CV available on request</p>
+</div>
+<p>© 2026 Mohamed Eltamamy</p>
+</div></footer>
+
+<script>
+{
+  const start = [2024, 7], end = [2027, 10]; // Jul 2024 to Oct 2027
+  const idx = (y, m) => (y - start[0]) * 12 + (m - start[1]);
+  const span = idx(end[0], end[1]);
+  const pct = (y, m) => (idx(y, m) / span * 100).toFixed(2);
+  const items = [
+    { lab: "University of Leeds", s: [2024, 10], e: [2027, 6], cls: "study", when: "Oct 2024 – Jun 2027" },
+    { lab: "UniFyd AI", s: [2025, 6], e: "now", cls: "live", when: "Jun 2025 – present" },
+    { lab: "GBM internship", s: [2025, 12], e: [2026, 2], cls: "", when: "Dec 2025 – Jan 2026" },
+    { lab: "AeroVantage", s: [2025, 12], e: [2026, 3], cls: "", when: "Dec 2025 – Feb 2026" },
+    { lab: "Alpha Data internship", s: [2026, 3], e: [2026, 5], cls: "", when: "Mar 2026 – Apr 2026" }
+  ];
+  const years = [2025, 2026, 2027];
+  const d = new Date();
+  let today = [d.getFullYear(), d.getMonth() + 1];
+  if (idx(...today) > span) today = [...end];
+  items.forEach(it => { if (it.e === "now") it.e = [today[0], today[1] + 1]; });
+  const el = document.getElementById("tl");
+  const axis = `<div class="axis"><span class="lab-sp"></span><div class="scale">${years.map(y => `<span style="left:${pct(y, 1)}%">${y}</span>`).join("")}</div></div>`;
+  const rows = items.map(it => {
+    const l = +pct(...it.s), w = +pct(...it.e) - l;
+    const inside = w > 30;
+    const whenPos = inside ? `left:${(l + 1).toFixed(2)}%` : `left:${(l + w + 1).toFixed(2)}%`;
+    return `<div class="row"><span class="lab">${it.lab}</span><div class="track"><span class="bar ${it.cls}" style="left:${l}%;width:${w.toFixed(2)}%" title="${it.when}"></span><span class="when${inside ? " inbar " + it.cls : ""}" style="${whenPos}">${it.when}</span></div></div>`;
+  }).join("");
+  const lines = `<div class="grid-lines">${years.map(y => `<i style="left:${pct(y, 1)}%"></i>`).join("")}<i class="now" style="left:${pct(...today)}%"></i></div>`;
+  el.innerHTML = axis + rows + lines;
+}
+
+{
+  const links = [...document.querySelectorAll('.top a[href^="#"]')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    let current = targets[0];
+    for (const t of targets) if (t.getBoundingClientRect().top <= 90) current = t;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1];
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + current.id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+</script>
+</body>
+</html>
